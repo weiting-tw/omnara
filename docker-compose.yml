@@ -29,7 +29,10 @@ services:
       ENVIRONMENT: development
       DEVELOPMENT_DB_URL: postgresql://agent_user:agent_password@postgres:5432/agent_dashboard
       PRODUCTION_DB_URL: ${PRODUCTION_DB_URL:-}
-    command: python -m shared.database.init_db
+    # Run Alembic migrations directly since the legacy module `shared.database.init_db`
+    # is not present in the repository. This runs migrations from the `shared`
+    # directory where `alembic.ini` and the `alembic/` folder live.
+    command: bash -lc "cd /app/shared && alembic upgrade head"
 
   mcp-server:
     build:

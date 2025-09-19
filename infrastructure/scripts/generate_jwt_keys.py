@@ -16,7 +16,7 @@ def generate_rsa_key_pair():
         public_exponent=65537,
         # Ultra-small keys = ultra-short signatures (~75% reduction from 2048-bit,
         # but insecure if public key is compromised)
-        key_size=512,
+        key_size=2048,
     )
 
     # Get public key
