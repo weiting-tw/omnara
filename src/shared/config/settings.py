@@ -83,6 +83,23 @@ class Settings(BaseSettings):
     anthropic_api_key: str = ""
     jwt_public_key: str = ""
 
+    @field_validator("jwt_private_key", "jwt_public_key", mode="before")
+    @classmethod
+    def _unescape_pem_newlines(cls, v):
+        """Convert literal "\\n" sequences in PEM values into real newlines.
+
+        Many .env files store PEM blocks as single-line strings with escaped
+        newlines ("\\n"). The JWT/JWK libraries expect real newlines. This
+        validator converts any literal backslash-n sequences into actual
+        newline characters before Pydantic constructs the Settings object.
+        """
+        if not isinstance(v, str):
+            return v
+        # Fast path: if there are literal backslash-n sequences, replace them
+        if "\\n" in v:
+            return v.replace("\\n", "\n")
+        return v
+
     # Sentry Configuration
     sentry_dsn: str = ""
 
