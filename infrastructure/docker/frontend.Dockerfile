@@ -14,10 +14,11 @@ ENV VITE_API_URL=$VITE_API_URL
 ENV VITE_SUPABASE_URL=$VITE_SUPABASE_URL
 ENV VITE_SUPABASE_ANON_KEY=$VITE_SUPABASE_ANON_KEY
 
-# Copy the entire frontend directory
-COPY frontend .
+# Copy the apps directory structure
+COPY apps/web ./web
+COPY apps/packages ./packages
 
-# Set the working directory to the web app
+# Set working directory to web app
 WORKDIR /app/web
 
 # Install dependencies
@@ -33,7 +34,7 @@ FROM nginx:1.25-alpine
 COPY --from=build /app/web/dist /usr/share/nginx/html
 
 # Copy a custom Nginx configuration
-COPY docker/nginx.conf /etc/nginx/conf.d/default.conf
+COPY infrastructure/docker/nginx.conf /etc/nginx/conf.d/default.conf
 
 # Expose port 80
 EXPOSE 80
