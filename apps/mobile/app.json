@@ -76,21 +76,12 @@
       ],
       "expo-web-browser",
       "expo-apple-authentication",
-      "expo-updates",
-      [
-        "@sentry/react-native/expo",
-        {
-          "url": "https://sentry.io/",
-          "project": "mobile-app",
-          "organization": "omnara"
-        }
-      ]
+      "expo-updates"
     ],
     "extra": {
       "eas": {
-        "projectId": "bf57bae5-cddb-429a-8c0b-dd42e3d40536"
+        "projectId": "aca09f29-a687-4975-b931-c7da8701b2ae"
       }
-    },
-    "owner": "omnara"
+    }
   }
 }

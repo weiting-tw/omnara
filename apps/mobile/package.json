@@ -16,7 +16,7 @@
     "@react-navigation/drawer": "^7.5.3",
     "@react-navigation/native": "^7.1.6",
     "@react-navigation/native-stack": "^7.3.10",
-    "@sentry/react-native": "^7.1.0",
+    "@sentry/react-native": "~6.14.0",
     "@supabase/supabase-js": "^2.50.3",
     "@tanstack/react-query": "^5.81.5",
     "date-fns": "^4.1.0",
