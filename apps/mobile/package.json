@@ -29,7 +29,7 @@
     "expo-clipboard": "~7.1.5",
     "expo-constants": "~17.1.7",
     "expo-crypto": "^14.1.5",
-    "expo-dev-client": "~5.2.4",
+    "expo-dev-client": "~6.0.20",
     "expo-device": "^7.1.4",
     "expo-font": "^13.3.2",
     "expo-haptics": "^14.1.4",
